@@ -1,0 +1,132 @@
+# Kafka Cluster
+## 1. Описание
+Развернут локальный Kafka кластер с использованием Docker Compose.
+В Kafka кластер входят:
+- ZooKeeper (Для координации брокеров)
+- Kafka broker 1
+- Kafka broker 2
+- Kafka broker 3
+- Kafka UI (Веб интерфейс для управления кластером)
+
+## 2. Запуск кластера
+- Для запуска необходимо перейти в директорию проекта, где находится docker-compose.yml и выполнить команду:
+![alt text](<Screenshots\Введение\Запуск кластера.png>) - *docker compose up -d*
+- Для проверки состояния контейнеров:
+![alt text](<Screenshots\Введение\Проверка состояния контейнеров.png>) (Все сервисы должны находится в статусе UP) - *docker compose ps*
+
+## 3. Проверка работы Kafka
+- Для просмотра запущенных контейнеров:
+![alt text](<Screenshots\Введение\Проверка запущенных контейнеров.png>) - *docker ps*
+- Для получения списка топиков:
+![alt text](<Screenshots\Введение\Список топиков.png>) (Если топики ещё не созданы, команда вернёт пустой список.) - *docker exec -it kafka1 kafka-topics --list --bootstrap-server localhost:29092*
+
+## 4. Параметры конфигурации
+- Основные параметры, используемые при настройке Kafka:
+KAFKA_BROKER_ID                      | Уникальный идентификатор брокера
+KAFKA_ZOOKEEPER_CONNECT              | Адрес подключения к ZooKeeper
+KAFKA_LISTENERS                      | Адреса и порты для входящих подключений
+KAFKA_ADVERTISED_LISTENERS           | Адреса брокеров, передаваемые клиентам
+KAFKA_LISTENER_SECURITY_PROTOCOL_MAP | Определение протокола подключения
+KAFKA_INTER_BROKER_LISTENER_NAME     | Listener для взаимодействия между брокерами
+
+- для ZooKeeper:
+ZOOKEEPER_CLIENT_PORT                | порт подключения клиентов
+ZOOKEEPER_TICK_TIME                  | базовая единица времени ZooKeeper
+
+## 5. Проверка через Kafka UI
+- Для проверки состояния кластера необходимо открыть браузер и перейти по адресу: http://localhost:8080
+![alt text](<Screenshots\Введение\Kafka UI.png>)
+
+## 6. Просмотр логов
+- Для просмотра логов отдельного брокера:
+![alt text](<Screenshots\Введение\Проверка логов брокера.png>) - *docker logs kafka1*
+- Для просмотра логов всех сервисов:
+![alt text](<Screenshots\Введение\Для просмотра логов всех сервисов.png>) - *docker compose logs*
+
+## 7. Остановка кластера
+- Для остановки и удаления контейнеров:
+![alt text](<Screenshots\Введение\Остановка кластера.png>) - *docker compose down*
+
+
+# Практическая работа №1
+## 1. Описание
+Разработка Python сервиса для отправки и обработки заказов через Kafka.
+
+В приложении используются:
+- Producer - отправка заказов.
+- SingleMessageConsumer - обработка по одному сообщению.
+- BatchMessageConsumer - пакетная обработка сообщении.
+
+## 2. Создание топика
+- Создание топика orders с 3 партициями и 2 репликами:
+![alt text](<Screenshots\Практическая Работа 1\Создание топика.png>) - *docker exec kafka1 kafka-topics --create --topic orders --partitions 3 --replication-factor 2 --bootstrap-server localhost:29092*
+
+- Проверка наличия топика:
+![alt text](<Screenshots\Практическая Работа 1\Проверка параметров топика.png>) - *docker exec kafka1 kafka-topics --describe --topic orders --bootstrap-server localhost:29092*
+
+## 3. Структура приложения
+Приложение состоит из:
+- order.py - класс Order, описывающий структуру заказа.
+- producer.py - Producer, который формирует и отправляет заказы в Kafka.
+- single_message_consumer.py - Consumer, который получает и обрабатывает сообщения по одному.
+- batch_message_consumer.py - Consumer, который получает и обрабатывает сообщения пачками по 10.
+- main.py - основной файл приложения, запускающий Producer и оба Consumer.
+
+## 4. Реализация Producer
+Producer создает заказы со случайными именами покупателей и суммой. После чего отправляет их в топик orders.
+Перед отправкой ивент заказа преобразуется в JSON, а затем в байтовый формат.
+Для обеспечения гарантии доставки сообщения были добавлены:
+- acks=all - ожидание подтверждения от всех реплик.
+- retries=5 - кол-во повторных попыток отправки в случае ошибки.
+
+Для получения результата доставки используется callback delivery_report.
+![alt text](<Screenshots\Практическая Работа 1\delivery_report.png>)
+
+## 5. Реализация Consumer
+### 5.1 SingleMessageConsumer
+Первый consumer получает сообщения из топика orders по одному, десериализирует JSON и имитирует отправку уведомлении о покупке.
+
+Основные параметры:
+- group.id=notifications - идентификатор consumer группы.
+- enable.auto.commit=True - автоматическое подтверждение offset.
+- auto.offset.reset=earliest - чтение с начала топика.
+
+![alt text](<Screenshots\Практическая Работа 1\SingleMessageConsumer .png>)
+
+### 5.2 BatchMessageConsumer
+Второй consumer получает сообщения из Kafka, накапливает минимум 10 сообщений и обрабатывает их. Если за один вызов consume() пришло меньше 10 сообщений, консьюмер продолжает получать сообщения до заполнения пачки.
+
+Основные параметры:
+- group.id=bonuses - идентификатор consumer группы.
+- enable.auto.commit=False - отключение автоматического подтверждения offset.
+- fetch.min.bytes=1024 - минимальный объем данных для ответа брокера.
+- fetch.wait.max.ms=1000 - максимальное время ожидания данных.
+
+После полной обработки вызывается consumer.commit(asynchronous=False). 
+![alt text](Screenshots\Практическая Работа 1\BatchMessageConsumer.png)
+
+## 6. Запуск приложения
+Для запуска приложения в двух экземплярах используется docker compose.
+
+- Команда для запуска:
+*docker compose up -d --build --scale marketplace=2*
+
+- Для проверки:
+*docker compose ps*
+
+В результате должны быть запущены два экземпляра Python приложения, три Kafka брокера, ZooKeeper и Kafka UI.
+![alt text](<Screenshots\Практическая Работа 1\Запущенные сервисы.png>)
+
+## 7. Проверка работы приложения
+Для просмотра логов приложения используется:
+*docker compose logs --tail=100 marketplace*
+
+В логах можно увидеть:
+- Отправку заказов Producer.
+- Получение сообщений SingleMessageConsumer.
+- Обработку сообщений BatchMessageConsumer.
+- Подтверждение доставки сообщений и получение offset.
+
+## 8. Остановка приложения
+Для остановки контейнеров используется:
+*docker compose down*
