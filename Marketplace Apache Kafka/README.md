@@ -61,10 +61,10 @@ ZOOKEEPER_TICK_TIME                  | базовая единица време�
 
 ## 2. Создание топика
 - Создание топика orders с 3 партициями и 2 репликами:
-![alt text](<Screenshots\Практическая Работа 1\Создание топика.png>) - *docker exec kafka1 kafka-topics --create --topic orders --partitions 3 --replication-factor 2 --bootstrap-server localhost:29092*
+[![Создание топика](Screenshots/Практическая%20Работа%201/Создание%20топика.png)](https://github.com/zhandos1606-wq/Apache-Kafka/blob/2e527f446efdc73a8bf7bf73e9b72b311ba8c0a4/Marketplace%20Apache%20Kafka/Screenshots/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%201/%D0%A1%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5%20%D1%82%D0%BE%D0%BF%D0%B8%D0%BA%D0%B0.png) - *docker exec kafka1 kafka-topics --create --topic orders --partitions 3 --replication-factor 2 --bootstrap-server localhost:29092*
 
 - Проверка наличия топика:
-![alt text](<Screenshots\Практическая Работа 1\Проверка параметров топика.png>) - *docker exec kafka1 kafka-topics --describe --topic orders --bootstrap-server localhost:29092*
+[![Проверка параметров топика](Screenshots/Практическая%20Работа%201/Проверка%20параметров%20топика.png)](https://github.com/zhandos1606-wq/Apache-Kafka/blob/2e527f446efdc73a8bf7bf73e9b72b311ba8c0a4/Marketplace%20Apache%20Kafka/Screenshots/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%201/%D0%9F%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0%20%D0%BF%D0%B0%D1%80%D0%B0%D0%BC%D0%B5%D1%82%D1%80%D0%BE%D0%B2%20%D1%82%D0%BE%D0%BF%D0%B8%D0%BA%D0%B0.png) - *docker exec kafka1 kafka-topics --describe --topic orders --bootstrap-server localhost:29092*
 
 ## 3. Структура приложения
 Приложение состоит из:
@@ -82,7 +82,7 @@ Producer создает заказы со случайными именами п
 - retries=5 - кол-во повторных попыток отправки в случае ошибки.
 
 Для получения результата доставки используется callback delivery_report.
-![alt text](<Screenshots\Практическая Работа 1\delivery_report.png>)
+[![Delivery report](Screenshots/Практическая%20Работа%201/delivery_report.png)](https://github.com/zhandos1606-wq/Apache-Kafka/blob/2e527f446efdc73a8bf7bf73e9b72b311ba8c0a4/Marketplace%20Apache%20Kafka/Screenshots/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%201/delivery_report.png)
 
 ## 5. Реализация Consumer
 ### 5.1 SingleMessageConsumer
@@ -105,7 +105,7 @@ Producer создает заказы со случайными именами п
 - fetch.wait.max.ms=1000 - максимальное время ожидания данных.
 
 После полной обработки вызывается consumer.commit(asynchronous=False). 
-![alt text](Screenshots\Практическая Работа 1\BatchMessageConsumer.png)
+[![BatchMessageConsumer](Screenshots/Практическая%20Работа%201/BatchMessageConsumer.png)](https://github.com/zhandos1606-wq/Apache-Kafka/blob/2e527f446efdc73a8bf7bf73e9b72b311ba8c0a4/Marketplace%20Apache%20Kafka/Screenshots/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%201/BatchMessageConsumer.png)
 
 ## 6. Запуск приложения
 Для запуска приложения в двух экземплярах используется docker compose.
@@ -117,7 +117,7 @@ Producer создает заказы со случайными именами п
 *docker compose ps*
 
 В результате должны быть запущены два экземпляра Python приложения, три Kafka брокера, ZooKeeper и Kafka UI.
-![alt text](<Screenshots\Практическая Работа 1\Запущенные сервисы.png>)
+[![Запущенные сервисы](Screenshots/Практическая%20Работа%201/Запущенные%20сервисы.png)](https://github.com/zhandos1606-wq/Apache-Kafka/blob/2e527f446efdc73a8bf7bf73e9b72b311ba8c0a4/Marketplace%20Apache%20Kafka/Screenshots/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%201/%D0%97%D0%B0%D0%BF%D1%83%D1%89%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5%20%D1%81%D0%B5%D1%80%D0%B2%D0%B8%D1%81%D1%8B.png)
 
 ## 7. Проверка работы приложения
 Для просмотра логов приложения используется:
