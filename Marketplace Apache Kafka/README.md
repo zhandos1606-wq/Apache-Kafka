@@ -11,17 +11,16 @@
 ## 2. Запуск кластера
 - Для запуска необходимо перейти в директорию проекта, где находится docker-compose.yml и выполнить команду:
 
-[![Запуск кластера](Screenshots/Введение/Запуск%20кластера.png)](https://github.com/zhandos1606-wq/Apache-Kafka/blob/fbfd2ebb62be00f504448434ff45aa0dbcacacc6/Marketplace%20Apache%20Kafka/Screenshots/%D0%92%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5/%D0%97%D0%B0%D0%BF%D1%83%D1%81%D0%BA_%D0%BA%D0%BB%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B0.png)
+[![Запуск кластера](Screenshots/Введение/Запуск_кластера.png)](https://github.com/zhandos1606-wq/Apache-Kafka/blob/fbfd2ebb62be00f504448434ff45aa0dbcacacc6/Marketplace%20Apache%20Kafka/Screenshots/%D0%92%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5/%D0%97%D0%B0%D0%BF%D1%83%D1%81%D0%BA_%D0%BA%D0%BB%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B0.png) *docker compose up -d*
 
-- *docker compose up -d*
 - Для проверки состояния контейнеров:
-![alt text](<Screenshots\Введение\Проверка состояния контейнеров.png>) (Все сервисы должны находится в статусе UP) - *docker compose ps*
+[![Проверка состояния контейнеров](Screenshots/Введение/Проверка%20состояния%20контейнеров.png)](https://github.com/zhandos1606-wq/Apache-Kafka/blob/3fb202cd52d24fd66bd9db87c070bc55685facdf/Marketplace%20Apache%20Kafka/Screenshots/%D0%92%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5/%D0%9F%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0%20%D1%81%D0%BE%D1%81%D1%82%D0%BE%D1%8F%D0%BD%D0%B8%D1%8F%20%D0%BA%D0%BE%D0%BD%D1%82%D0%B5%D0%B9%D0%BD%D0%B5%D1%80%D0%BE%D0%B2.png) (Все сервисы должны находится в статусе UP) - *docker compose ps*
 
 ## 3. Проверка работы Kafka
 - Для просмотра запущенных контейнеров:
-![alt text](<Screenshots\Введение\Проверка запущенных контейнеров.png>) - *docker ps*
+[![Проверка запущенных контейнеров](Screenshots/Введение/Проверка%20запущенных%20контейнеров.png)](https://github.com/zhandos1606-wq/Apache-Kafka/blob/3fb202cd52d24fd66bd9db87c070bc55685facdf/Marketplace%20Apache%20Kafka/Screenshots/%D0%92%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5/%D0%9F%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0%20%D0%B7%D0%B0%D0%BF%D1%83%D1%89%D0%B5%D0%BD%D0%BD%D1%8B%D1%85%20%D0%BA%D0%BE%D0%BD%D1%82%D0%B5%D0%B9%D0%BD%D0%B5%D1%80%D0%BE%D0%B2.png) - *docker ps*
 - Для получения списка топиков:
-![alt text](<Screenshots\Введение\Список топиков.png>) (Если топики ещё не созданы, команда вернёт пустой список.) - *docker exec -it kafka1 kafka-topics --list --bootstrap-server localhost:29092*
+[![Список топиков](Screenshots/Введение/Список%20топиков.png)](https://github.com/zhandos1606-wq/Apache-Kafka/blob/3fb202cd52d24fd66bd9db87c070bc55685facdf/Marketplace%20Apache%20Kafka/Screenshots/%D0%92%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5/%D0%A1%D0%BF%D0%B8%D1%81%D0%BE%D0%BA%20%D1%82%D0%BE%D0%BF%D0%B8%D0%BA%D0%BE%D0%B2.png) (Если топики ещё не созданы, команда вернёт пустой список.) - *docker exec -it kafka1 kafka-topics --list --bootstrap-server localhost:29092*
 
 ## 4. Параметры конфигурации
 - Основные параметры, используемые при настройке Kafka:
@@ -38,17 +37,17 @@ ZOOKEEPER_TICK_TIME                  | базовая единица време�
 
 ## 5. Проверка через Kafka UI
 - Для проверки состояния кластера необходимо открыть браузер и перейти по адресу: http://localhost:8080
-![alt text](<Screenshots\Введение\Kafka UI.png>)
+[![Kafka UI](Screenshots/Введение/Kafka%20UI.png)](https://github.com/zhandos1606-wq/Apache-Kafka/blob/3fb202cd52d24fd66bd9db87c070bc55685facdf/Marketplace%20Apache%20Kafka/Screenshots/%D0%92%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5/Kafka%20UI.png)
 
 ## 6. Просмотр логов
 - Для просмотра логов отдельного брокера:
-![alt text](<Screenshots\Введение\Проверка логов брокера.png>) - *docker logs kafka1*
+[![Проверка логов брокера](Screenshots/Введение/Проверка%20логов%20брокера.png)](https://github.com/zhandos1606-wq/Apache-Kafka/blob/3fb202cd52d24fd66bd9db87c070bc55685facdf/Marketplace%20Apache%20Kafka/Screenshots/%D0%92%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5/%D0%9F%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0%20%D0%BB%D0%BE%D0%B3%D0%BE%D0%B2%20%D0%B1%D1%80%D0%BE%D0%BA%D0%B5%D1%80%D0%B0.png) - *docker logs kafka1*
 - Для просмотра логов всех сервисов:
-![alt text](<Screenshots\Введение\Для просмотра логов всех сервисов.png>) - *docker compose logs*
+[![Просмотр логов всех сервисов](Screenshots/Введение/Для%20просмотра%20логов%20всех%20сервисов.png)](https://github.com/zhandos1606-wq/Apache-Kafka/blob/3fb202cd52d24fd66bd9db87c070bc55685facdf/Marketplace%20Apache%20Kafka/Screenshots/%D0%92%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5/%D0%94%D0%BB%D1%8F%20%D0%BF%D1%80%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B0%20%D0%BB%D0%BE%D0%B3%D0%BE%D0%B2%20%D0%B2%D1%81%D0%B5%D1%85%20%D1%81%D0%B5%D1%80%D0%B2%D0%B8%D1%81%D0%BE%D0%B2.png) - *docker compose logs*
 
 ## 7. Остановка кластера
 - Для остановки и удаления контейнеров:
-![alt text](<Screenshots\Введение\Остановка кластера.png>) - *docker compose down*
+[![Остановка кластера](Screenshots/Введение/Остановка%20кластера.png)](https://github.com/zhandos1606-wq/Apache-Kafka/blob/3fb202cd52d24fd66bd9db87c070bc55685facdf/Marketplace%20Apache%20Kafka/Screenshots/%D0%92%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5/%D0%9E%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0%20%D0%BA%D0%BB%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B0.png - *docker compose down*
 
 
 # Практическая работа №1
