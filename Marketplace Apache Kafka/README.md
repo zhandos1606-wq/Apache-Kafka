@@ -24,16 +24,16 @@
 
 ## 4. Параметры конфигурации
 - Основные параметры, используемые при настройке Kafka:
-KAFKA_BROKER_ID                      | Уникальный идентификатор брокера
-KAFKA_ZOOKEEPER_CONNECT              | Адрес подключения к ZooKeeper
-KAFKA_LISTENERS                      | Адреса и порты для входящих подключений
-KAFKA_ADVERTISED_LISTENERS           | Адреса брокеров, передаваемые клиентам
-KAFKA_LISTENER_SECURITY_PROTOCOL_MAP | Определение протокола подключения
-KAFKA_INTER_BROKER_LISTENER_NAME     | Listener для взаимодействия между брокерами
+| `KAFKA_BROKER_ID` | Уникальный идентификатор брокера |
+| `KAFKA_ZOOKEEPER_CONNECT` | Адрес подключения к ZooKeeper |
+| `KAFKA_LISTENERS` | Адреса и порты для входящих подключений |
+| `KAFKA_ADVERTISED_LISTENERS` | Адреса брокеров, передаваемые клиентам |
+| `KAFKA_LISTENER_SECURITY_PROTOCOL_MAP` | Определение протокола подключения |
+| `KAFKA_INTER_BROKER_LISTENER_NAME` | Listener для взаимодействия между брокерами |
 
-- для ZooKeeper:
-ZOOKEEPER_CLIENT_PORT                | порт подключения клиентов
-ZOOKEEPER_TICK_TIME                  | базовая единица времени ZooKeeper
+- Основные параметры ZooKeeper:
+| `ZOOKEEPER_CLIENT_PORT` | Порт подключения клиентов |
+| `ZOOKEEPER_TICK_TIME` | Базовая единица времени ZooKeeper |
 
 ## 5. Проверка через Kafka UI
 - Для проверки состояния кластера необходимо открыть браузер и перейти по адресу: http://localhost:8080
