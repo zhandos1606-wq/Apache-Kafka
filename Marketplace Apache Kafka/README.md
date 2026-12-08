@@ -23,17 +23,17 @@
 [![Список топиков](Screenshots/Введение/Список%20топиков.png)](https://github.com/zhandos1606-wq/Apache-Kafka/blob/3fb202cd52d24fd66bd9db87c070bc55685facdf/Marketplace%20Apache%20Kafka/Screenshots/%D0%92%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5/%D0%A1%D0%BF%D0%B8%D1%81%D0%BE%D0%BA%20%D1%82%D0%BE%D0%BF%D0%B8%D0%BA%D0%BE%D0%B2.png) (Если топики ещё не созданы, команда вернёт пустой список.) - *docker exec -it kafka1 kafka-topics --list --bootstrap-server localhost:29092*
 
 ## 4. Параметры конфигурации
-- Основные параметры, используемые при настройке Kafka:
-| `KAFKA_BROKER_ID` | Уникальный идентификатор брокера |
-| `KAFKA_ZOOKEEPER_CONNECT` | Адрес подключения к ZooKeeper |
-| `KAFKA_LISTENERS` | Адреса и порты для входящих подключений |
-| `KAFKA_ADVERTISED_LISTENERS` | Адреса брокеров, передаваемые клиентам |
-| `KAFKA_LISTENER_SECURITY_PROTOCOL_MAP` | Определение протокола подключения |
-| `KAFKA_INTER_BROKER_LISTENER_NAME` | Listener для взаимодействия между брокерами |
+Основные параметры, используемые при настройке Kafka:
+- | `KAFKA_BROKER_ID` | Уникальный идентификатор брокера |
+- | `KAFKA_ZOOKEEPER_CONNECT` | Адрес подключения к ZooKeeper |
+- | `KAFKA_LISTENERS` | Адреса и порты для входящих подключений |
+- | `KAFKA_ADVERTISED_LISTENERS` | Адреса брокеров, передаваемые клиентам |
+- | `KAFKA_LISTENER_SECURITY_PROTOCOL_MAP` | Определение протокола подключения |
+- | `KAFKA_INTER_BROKER_LISTENER_NAME` | Listener для взаимодействия между брокерами |
 
-- Основные параметры ZooKeeper:
-| `ZOOKEEPER_CLIENT_PORT` | Порт подключения клиентов |
-| `ZOOKEEPER_TICK_TIME` | Базовая единица времени ZooKeeper |
+Основные параметры ZooKeeper:
+- | `ZOOKEEPER_CLIENT_PORT` | Порт подключения клиентов |
+- | `ZOOKEEPER_TICK_TIME` | Базовая единица времени ZooKeeper |
 
 ## 5. Проверка через Kafka UI
 - Для проверки состояния кластера необходимо открыть браузер и перейти по адресу: http://localhost:8080
