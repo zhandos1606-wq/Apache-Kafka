@@ -91,7 +91,7 @@ Producer создает заказы со случайными именами п
 - enable.auto.commit=True - автоматическое подтверждение offset.
 - auto.offset.reset=earliest - чтение с начала топика.
 
-![SingleMessageConsumer ](Screenshots/Практическая%20Работа%201/SingleMessageConsumer .png)
+Marketplace Apache Kafka/Screenshots/Практическая Работа 1/SingleMessageConsumer .png
 
 ### 5.2 BatchMessageConsumer
 Второй consumer получает сообщения из Kafka, накапливает минимум 10 сообщений и обрабатывает их. Если за один вызов consume() пришло меньше 10 сообщений, консьюмер продолжает получать сообщения до заполнения пачки.
