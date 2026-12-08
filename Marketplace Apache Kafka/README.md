@@ -10,7 +10,7 @@
 
 ## 2. Запуск кластера
 - Для запуска необходимо перейти в директорию проекта, где находится docker-compose.yml и выполнить команду:
-[![alt text](<Screenshots\Введение\Запуск кластера.png>)](https://github.com/zhandos1606-wq/Apache-Kafka/blob/da2e8c3d5d75da66f152fd41d98c55f4883edf64/Marketplace%20Apache%20Kafka/Screenshots/%D0%92%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5/%D0%97%D0%B0%D0%BF%D1%83%D1%81%D0%BA%20%D0%BA%D0%BB%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B0.png)
+https://github.com/zhandos1606-wq/Apache-Kafka/blob/da2e8c3d5d75da66f152fd41d98c55f4883edf64/Marketplace%20Apache%20Kafka/Screenshots/%D0%92%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5/%D0%97%D0%B0%D0%BF%D1%83%D1%81%D0%BA%20%D0%BA%D0%BB%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B0.png
 - *docker compose up -d*
 - Для проверки состояния контейнеров:
 ![alt text](<Screenshots\Введение\Проверка состояния контейнеров.png>) (Все сервисы должны находится в статусе UP) - *docker compose ps*
