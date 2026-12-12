@@ -1,7 +1,7 @@
 # Практическая работа 3 - сервис обмена сообщениями
 
 ## 1. Описание проекта
-В данной практической работы разработан простой сервис обмена сообщениями на основе Apache Kafka и библиотеки Faust.
+В данной практической работе разработан простой сервис обмена сообщениями на основе Apache Kafka и библиотеки Faust.
 
 В приложении реализованы две основные функции:
 - блокировка пользователей: получатель может запретить определённому пользователю отправлять ему сообщения;
@@ -26,7 +26,7 @@ Kafka используется для передачи сообщений и с�
 2. Faust проверяет, не заблокирован ли отправитель получателем:
      - Если отправитель заблокирован, сообщение отбрасывается.
      - Если блокировки нет, Faust проверяет текст на наличие запрещённых слов и маскирует найденные совпадения.
-5. Обработанное сообщение отправляется в *filtered_messages*.
+3. Обработанное сообщение отправляется в *filtered_messages*.
 
 Агенты Faust обрабатывают события из *blocked_users* и *banned_words*, обновляя соответствующие таблицы.
 
@@ -45,7 +45,7 @@ Kafka используется для передачи сообщений и с�
 Инфраструктура разворачивается с помощью Docker Compose. В неё входят ZooKeeper, три Kafka-брокера, Kafka UI и Faust-приложение.
 
 ### 5.1. Запуск Kafka и Kafka UI
-- В корневой папки проекта выполнить(powershell) или терминале редактора кода: *docker compose up -d*
+- В корневой папке проекта выполнить(powershell) или терминале редактора кода: *docker compose up -d*
 - Проверить состояние контейнеров: *docker compose ps*
 - Kafka UI доступен по адресу: *http://localhost:8080*
 
@@ -135,7 +135,7 @@ Kafka используется для передачи сообщений и с�
 [![first-ban](screenshots/first-ban.png)](https://github.com/zhandos1606-wq/Apache-Kafka/blob/c918fc8fcf5a175e8e14efe7e9f2063cc90ec88e/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%20%E2%84%963/screenshots/first-ban.png)
 
 ### 8.3. Проверка блокировки
-Запустить Producer: *docker exec -it kafka1 kafka-console-producer --bootstrap-server kafka1:29092 --topic messages --property "parse.key=true" --property "key.separator=:"Я*
+Запустить Producer: *docker exec -it kafka1 kafka-console-producer --bootstrap-server kafka1:29092 --topic messages --property "parse.key=true" --property "key.separator=:"*
 Отправить сообщение от заблокированного пользователя: *жандос:{"message_id":"msg-001","sender_id":"альтаир","recipient_id":"жандос","text":"плохое слово!!!"}*
 Ожидаемое поведение: Faust отклоняет сообщение. Оно не должно появиться в *filtered_messages*.
 [![msg-001](screenshots/msg-001.png)](https://github.com/zhandos1606-wq/Apache-Kafka/blob/c918fc8fcf5a175e8e14efe7e9f2063cc90ec88e/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%20%E2%84%963/screenshots/msg-001.png)
