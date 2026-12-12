@@ -69,13 +69,17 @@ Kafka используется для передачи сообщений и с�
 - *docker exec kafka1 kafka-topics --create --topic blocked_users --partitions 3 --replication-factor 2 --bootstrap-server kafka1:29092*
 - *docker exec kafka1 kafka-topics --create --topic banned_words --partitions 3 --replication-factor 2 --bootstrap-server kafka1:29092*
 
-[![create-topic](Практическая%20работа%20№3/screenshots/create-topic.png)](https://github.com/zhandos1606-wq/Apache-Kafka/blob/b2f6b9a3da167912cd8187eb6e6781ecded087ce/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%20%E2%84%963/screenshots/create-topic.png)
+[![create-topic](screenshots/create-topic.png)](https://github.com/zhandos1606-wq/Apache-Kafka/blob/b2f6b9a3da167912cd8187eb6e6781ecded087ce/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%20%E2%84%963/screenshots/create-topic.png)
 
 Проверить список топиков:
 - *docker exec kafka1 kafka-topics --list --bootstrap-server kafka1:29092*
 
+[![topics-list](screenshots/topics-list.png)](https://github.com/zhandos1606-wq/Apache-Kafka/blob/c918fc8fcf5a175e8e14efe7e9f2063cc90ec88e/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%20%E2%84%963/screenshots/topics-list.png)
+
 Посмотреть конфигурацию отдельного топика:
 - *docker exec kafka1 kafka-topics --describe --topic messages --bootstrap-server kafka1:29092*
+
+[![describe-topics](screenshots/describe-topics.png)](https://github.com/zhandos1606-wq/Apache-Kafka/blob/c918fc8fcf5a175e8e14efe7e9f2063cc90ec88e/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%20%E2%84%963/screenshots/describe-topics.png)
 
 ## 7. Реализация Faust
 
@@ -121,44 +125,82 @@ Kafka используется для передачи сообщений и с�
 Запустить Producer: *docker exec -it kafka1 kafka-console-producer --bootstrap-server kafka1:29092 --topic banned_words --property "parse.key=true" --property "key.separator=:"*
 Отправить событие: *плохое слово:{"word":"плохое слово","action":"add"}*
 Ожидаемое поведение: Faust добавляет фразу в *banned_words_table*.
+[![Bad-word-add](screenshots/Bad-word-add.png)](https://github.com/zhandos1606-wq/Apache-Kafka/blob/c918fc8fcf5a175e8e14efe7e9f2063cc90ec88e/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%20%E2%84%963/screenshots/Bad-word-add.png)
 
 ### 8.2. Блокировка пользователя
 
 Запустить Producer: *docker exec -it kafka1 kafka-console-producer --bootstrap-server kafka1:29092 --topic blocked_users --property "parse.key=true" --property "key.separator=:"*
 Отправить событие: *жандос:{"user_id":"жандос","blocked_user_id":"альтаир","action":"block"}*
 Ожидаемое поведение: пользователь *альтаир* добавляется в список блокировок пользователя *жандос*.
+[![first-ban](screenshots/first-ban.png)](https://github.com/zhandos1606-wq/Apache-Kafka/blob/c918fc8fcf5a175e8e14efe7e9f2063cc90ec88e/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%20%E2%84%963/screenshots/first-ban.png)
 
 ### 8.3. Проверка блокировки
 Запустить Producer: *docker exec -it kafka1 kafka-console-producer --bootstrap-server kafka1:29092 --topic messages --property "parse.key=true" --property "key.separator=:"Я*
-Отправить сообщение от заблокированного пользователя: *жандос:{"message_id":"msg-001","sender_id":"альтаир","recipient_id":"жандос","text":"Привет, Жандос!"}*
+Отправить сообщение от заблокированного пользователя: *жандос:{"message_id":"msg-001","sender_id":"альтаир","recipient_id":"жандос","text":"плохое слово!!!"}*
 Ожидаемое поведение: Faust отклоняет сообщение. Оно не должно появиться в *filtered_messages*.
+[![msg-001](screenshots/msg-001.png)](https://github.com/zhandos1606-wq/Apache-Kafka/blob/c918fc8fcf5a175e8e14efe7e9f2063cc90ec88e/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%20%E2%84%963/screenshots/msg-001.png)
+
+[![faust-msg-001](screenshots/faust-msg-001.png)](https://github.com/zhandos1606-wq/Apache-Kafka/blob/c918fc8fcf5a175e8e14efe7e9f2063cc90ec88e/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%20%E2%84%963/screenshots/faust-msg-001.png)
 
 ### 8.4. Проверка цензуры
 
 В том же Producer для *messages* отправить сообщение от пользователя, который не заблокирован: *жандос:{"message_id":"msg-002","sender_id":"али","recipient_id":"жандос","text":"Эй, плохое слово!"}*
 Ожидаемое поведение: фраза *плохое слово* заменяется звёздочками. Само сообщение отправляется в *filtered_messages*.
+[![msg-002](screenshots/msg-002.png)](https://github.com/zhandos1606-wq/Apache-Kafka/blob/c918fc8fcf5a175e8e14efe7e9f2063cc90ec88e/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%20%E2%84%963/screenshots/msg-002.png)
+
+[![faust-msg-002](screenshots/faust-msg-002.png)](https://github.com/zhandos1606-wq/Apache-Kafka/blob/c918fc8fcf5a175e8e14efe7e9f2063cc90ec88e/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%20%E2%84%963/screenshots/faust-msg-002.png)
+
+[![filtered_messages-msg-002](screenshots/filtered_messages-msg-002.png)](https://github.com/zhandos1606-wq/Apache-Kafka/blob/c918fc8fcf5a175e8e14efe7e9f2063cc90ec88e/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%20%E2%84%963/screenshots/filtered_messages-msg-002.png)
 
 ### 8.5. Проверка выходного топика
 
 Запустить Consumer: *docker exec -it kafka1 kafka-console-consumer --bootstrap-server kafka1:29092 --topic filtered_messages --from-beginning --property print.key=true --property key.separator=:*
-В выходном топике должны находиться только сообщения, прошедшие проверку. Сообщение от заблокированного пользователя отсутствует, а запрещённые слова в остальных сообщениях замаскированы.
+В выходном топике должны находиться только сообщения, прошедшие проверку. Сообщение от заблокированного пользователя отсутствует, а запрещённые слова в остальных сообщениях замаскированы (это мы можем увидеть на скриншоте выше. msg-001 отсутствует).
 
-### 8.6. Разблокировка пользователя
+### 8.6. Проверка сохранения состояния после перезапуска
+
+После добавления пользователя в список блокировок и запрещённого слова перезапустить Faust: *docker compose restart faust-app*
+Проверить логи: *docker compose logs -f faust-app*
+После восстановления состояния отправить новое сообщение от ранее заблокированного пользователя: *жандос:{"message_id":"msg-003","sender_id":"альтаир","recipient_id":"жандос","text":"Привет, проверка после перезапуска faust"}*
+
+[![msg-003](screenshots/msg-003.png)](https://github.com/zhandos1606-wq/Apache-Kafka/blob/3ae28c0959bd012617afea774bec1da87da39d92/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%20%E2%84%963/screenshots/msg-003.png)
+
+Ожидаемое поведение: Faust отклоняет сообщение, так как информация о блокировке сохранилась после перезапуска приложения.
+
+[![faust-msg-003](screenshots/faust-msg-003.png)](https://github.com/zhandos1606-wq/Apache-Kafka/blob/3ae28c0959bd012617afea774bec1da87da39d92/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%20%E2%84%963/screenshots/faust-msg-003.png)
+
+### 8.7. Разблокировка пользователя
 
 Запустить Producer для *blocked_users* и отправить: *жандос:{"user_id":"жандос","blocked_user_id":"альтаир","action":"unblock"}*
+
+[![unban](screenshots/unban.png)](https://github.com/zhandos1606-wq/Apache-Kafka/blob/c918fc8fcf5a175e8e14efe7e9f2063cc90ec88e/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%20%E2%84%963/screenshots/unban.png)
+
 После подтверждения обработки отправить новое сообщение от *альтаир* в *messages*: *жандос:{"message_id":"msg-005","sender_id":"альтаир","recipient_id":"жандос","text":"Снова могу отправлять сообщения!"}*
+
+[![msg-005](screenshots/msg-005.png)](https://github.com/zhandos1606-wq/Apache-Kafka/blob/c918fc8fcf5a175e8e14efe7e9f2063cc90ec88e/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%20%E2%84%963/screenshots/msg-005.png)
+
+[![faust-msg-005](screenshots/faust-msg-005.png)](https://github.com/zhandos1606-wq/Apache-Kafka/blob/c918fc8fcf5a175e8e14efe7e9f2063cc90ec88e/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%20%E2%84%963/screenshots/faust-msg-005.png)
+
 Ожидаемое поведение: сообщение проходит проверку и появляется в *filtered_messages*.
 
-### 8.7. Удаление запрещённого слова
+[![filtered_messages-msg-005](screenshots/filtered_messages-msg-005.png)](https://github.com/zhandos1606-wq/Apache-Kafka/blob/3ae28c0959bd012617afea774bec1da87da39d92/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%20%E2%84%963/screenshots/filtered_messages-msg-005.png)
+
+### 8.8. Удаление запрещённого слова
 
 Запустить Producer для *banned_words* и отправить: *плохое слово:{"word":"плохое слово","action":"remove"}*
+
+[![Bad-word-remove](screenshots/Bad-word-remove.png)](https://github.com/zhandos1606-wq/Apache-Kafka/blob/3ae28c0959bd012617afea774bec1da87da39d92/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%20%E2%84%963/screenshots/Bad-word-remove.png)
+
 После подтверждения обработки отправить новое сообщение: *жандос:{"message_id":"msg-006","sender_id":"али","recipient_id":"жандос","text":"Теперь плохое слово не должно маскироваться!"}*
+
+[![msg-006.png](screenshots/msg-006.png)](https://github.com/zhandos1606-wq/Apache-Kafka/blob/3ae28c0959bd012617afea774bec1da87da39d92/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%20%E2%84%963/screenshots/msg-006.png)
+
 Ожидаемое поведение: фраза больше не маскируется.
 
-### 8.8. Проверка сохранения состояния
-После добавления блокировки и запрещённого слова перезапустить Faust: *docker compose restart faust-app*
-Проверить логи: *docker compose logs -f faust-app*
-После сообщений о восстановлении состояния и готовности Worker отправить новые тестовые сообщения. Блокировка и цензура должны продолжать работать без повторного добавления данных в таблицы.
+[![faust-msg-006.png](screenshots/faust-msg-006.png)](https://github.com/zhandos1606-wq/Apache-Kafka/blob/3ae28c0959bd012617afea774bec1da87da39d92/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%20%E2%84%963/screenshots/faust-msg-006.png)
+
+[![filtered_messages-msg-006.png](screenshots/filtered_messages-msg-006.png)](https://github.com/zhandos1606-wq/Apache-Kafka/blob/3ae28c0959bd012617afea774bec1da87da39d92/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%20%E2%84%963/screenshots/filtered_messages-msg-006.png)
+
 
 ## 9. Остановка проекта
 Остановить контейнеры: *docker compose down*
