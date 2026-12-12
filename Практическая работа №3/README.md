@@ -69,6 +69,8 @@ Kafka используется для передачи сообщений и с�
 - *docker exec kafka1 kafka-topics --create --topic blocked_users --partitions 3 --replication-factor 2 --bootstrap-server kafka1:29092*
 - *docker exec kafka1 kafka-topics --create --topic banned_words --partitions 3 --replication-factor 2 --bootstrap-server kafka1:29092*
 
+[![create-topic](Практическая%20работа%20№3/screenshots/create-topic.png)](https://github.com/zhandos1606-wq/Apache-Kafka/blob/b2f6b9a3da167912cd8187eb6e6781ecded087ce/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%20%E2%84%963/screenshots/create-topic.png)
+
 Проверить список топиков:
 - *docker exec kafka1 kafka-topics --list --bootstrap-server kafka1:29092*
 
