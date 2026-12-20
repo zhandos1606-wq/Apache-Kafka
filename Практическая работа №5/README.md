@@ -180,13 +180,13 @@ CREATE PUBLICATION dbz_publication
 FOR TABLE public.users, public.orders;
 ```
 
+[![publication](screenshots/PUBLICATION.png)](screenshots/PUBLICATION.png)
+
 Проверить Publication можно командой:
 
 ```sql
 \dRp+
 ```
-
-[![publication](screenshots/PUBLICATION.png)](screenshots/PUBLICATION.png)
 
 Дополнительная проверка настроек и прав:
 
