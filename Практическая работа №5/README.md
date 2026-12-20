@@ -101,7 +101,7 @@ curl.exe http://localhost:8083/connector-plugins
 
 В списке плагинов должен присутствовать `io.debezium.connector.postgresql.PostgresConnector`.
 
-[![kafka-connect-debezium-check](screenshots/settings-check_kafka-connect+debezium.png)](screenshots/settings-check_kafka-connect+debezium.png)
+[![settings-check](screenshots/settings-check_kafka-connect+debezuim.png)](screenshots/settings-check_kafka-connect+debezuim.png)
 
 ## 6. Подготовка PostgreSQL
 Для работы Debezium создан отдельный пользователь `debezium`, две таблицы и Publication, в которую включены только необходимые таблицы.
