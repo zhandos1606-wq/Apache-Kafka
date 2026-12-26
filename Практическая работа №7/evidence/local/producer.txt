@@ -1,9 +1,0 @@
- Container 7-app-run-ebb8e453d48d Creating 
- Container 7-app-run-ebb8e453d48d Created 
-%4|1798250312.473|GETPID|rdkafka#producer-1| [thrd:main]: Failed to acquire idempotence PID from broker kafka-3:9092/3: Broker: Coordinator load in progress: retrying
-DELIVERED topic=orders partition=1 offset=0 value={"id": "demo-1", "product": "book", "quantity": 2}
-DELIVERED topic=orders partition=1 offset=1 value={"id": "demo-4", "product": "book", "quantity": 5}
-DELIVERED topic=orders partition=0 offset=0 value={"id": "demo-0", "product": "book", "quantity": 1}
-DELIVERED topic=orders partition=0 offset=1 value={"id": "demo-3", "product": "book", "quantity": 4}
-DELIVERED topic=orders partition=2 offset=0 value={"id": "demo-2", "product": "book", "quantity": 3}
-DELIVERED topic=orders partition=2 offset=1 value={"id": "demo-5", "product": "book", "quantity": 6}

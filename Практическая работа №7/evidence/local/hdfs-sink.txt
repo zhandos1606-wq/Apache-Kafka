@@ -1,8 +1,0 @@
- Container 7-app-run-419a45f8a87d Creating 
- Container 7-app-run-419a45f8a87d Created 
-HDFS SAVED /events/orders/0/0.json id=demo-0 OFFSET COMMITTED
-HDFS SAVED /events/orders/0/1.json id=demo-3 OFFSET COMMITTED
-HDFS SAVED /events/orders/2/0.json id=demo-2 OFFSET COMMITTED
-HDFS SAVED /events/orders/2/1.json id=demo-5 OFFSET COMMITTED
-HDFS SAVED /events/orders/1/0.json id=demo-1 OFFSET COMMITTED
-HDFS SAVED /events/orders/1/1.json id=demo-4 OFFSET COMMITTED

@@ -1,8 +1,0 @@
-ClusterId:              7NXIfdXjTbeT3VzLKQYIFw
-LeaderId:               1
-LeaderEpoch:            1
-HighWatermark:          1117
-MaxFollowerLag:         0
-MaxFollowerLagTimeMs:   0
-CurrentVoters:          [{"id": 1, "directoryId": null, "endpoints": ["CONTROLLER://kafka-1:9093"]}, {"id": 2, "directoryId": null, "endpoints": ["CONTROLLER://kafka-2:9093"]}, {"id": 3, "directoryId": null, "endpoints": ["CONTROLLER://kafka-3:9093"]}]
-CurrentObservers:       []

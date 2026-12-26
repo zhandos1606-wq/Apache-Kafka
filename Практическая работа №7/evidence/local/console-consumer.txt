@@ -1,9 +1,0 @@
- Container 7-cli-run-12c6e6f4694c Creating 
- Container 7-cli-run-12c6e6f4694c Created 
-Partition:1	Offset:0	{"id": "demo-1", "product": "book", "quantity": 2}
-Partition:1	Offset:1	{"id": "demo-4", "product": "book", "quantity": 5}
-Partition:2	Offset:0	{"id": "demo-2", "product": "book", "quantity": 3}
-Partition:2	Offset:1	{"id": "demo-5", "product": "book", "quantity": 6}
-Partition:0	Offset:0	{"id": "demo-0", "product": "book", "quantity": 1}
-Partition:0	Offset:1	{"id": "demo-3", "product": "book", "quantity": 4}
-Processed a total of 6 messages

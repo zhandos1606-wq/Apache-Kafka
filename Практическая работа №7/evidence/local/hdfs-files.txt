@@ -1,9 +1,0 @@
-drwxr-xr-x   - root supergroup          0 2026-12-26 02:08 /events/orders/0
--rw-r--r--   1 root supergroup         51 2026-12-26 02:07 /events/orders/0/0.json
--rw-r--r--   1 root supergroup         51 2026-12-26 02:08 /events/orders/0/1.json
-drwxr-xr-x   - root supergroup          0 2026-12-26 02:08 /events/orders/1
--rw-r--r--   1 root supergroup         51 2026-12-26 02:08 /events/orders/1/0.json
--rw-r--r--   1 root supergroup         51 2026-12-26 02:08 /events/orders/1/1.json
-drwxr-xr-x   - root supergroup          0 2026-12-26 02:08 /events/orders/2
--rw-r--r--   1 root supergroup         51 2026-12-26 02:08 /events/orders/2/0.json
--rw-r--r--   1 root supergroup         51 2026-12-26 02:08 /events/orders/2/1.json

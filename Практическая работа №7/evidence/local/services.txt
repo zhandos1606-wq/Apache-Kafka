@@ -1,7 +1,0 @@
-NAME                  IMAGE                                   COMMAND                  SERVICE           CREATED             STATUS             PORTS
-7-datanode-1          apache/hadoop:3.4.1                     "/bin/bash -ec 'exec…"   datanode          42 minutes ago      Up 42 minutes      
-7-kafka-1-1           apache/kafka:3.9.1                      "/__cacert_entrypoin…"   kafka-1           About an hour ago   Up About an hour   9092/tcp
-7-kafka-2-1           apache/kafka:3.9.1                      "/__cacert_entrypoin…"   kafka-2           About an hour ago   Up About an hour   9092/tcp
-7-kafka-3-1           apache/kafka:3.9.1                      "/__cacert_entrypoin…"   kafka-3           About an hour ago   Up About an hour   9092/tcp
-7-namenode-1          apache/hadoop:3.4.1                     "/bin/bash -ec 'test…"   namenode          42 minutes ago      Up 42 minutes      127.0.0.1:9870->9870/tcp
-7-schema-registry-1   confluentinc/cp-schema-registry:7.7.1   "/etc/confluent/dock…"   schema-registry   45 minutes ago      Up 42 minutes      127.0.0.1:8081->8081/tcp
