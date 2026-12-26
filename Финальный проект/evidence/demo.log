@@ -1,0 +1,63 @@
+ Container marketplace-moderator-run-f4138722ab18 Creating 
+ Container marketplace-moderator-run-f4138722ab18 Created 
+{"event": "delivered", "topic": "products.banned", "key": "p006", "partition": 1, "offset": 0}
+ Container marketplace-verify-run-15800abff672 Creating 
+ Container marketplace-verify-run-15800abff672 Created 
+PASS Ban applied
+ Container marketplace-shop-run-f8f512998d7f Creating 
+ Container marketplace-shop-run-f8f512998d7f Created 
+%4|1798273519.930|GETPID|rdkafka#producer-1| [thrd:main]: Failed to acquire idempotence PID from broker ssl://primary-1:9092/1: Broker: Coordinator load in progress: retrying
+{"event": "delivered", "topic": "products.raw", "key": "p001", "partition": 2, "offset": 0}
+{"event": "delivered", "topic": "products.raw", "key": "p002", "partition": 2, "offset": 1}
+{"event": "delivered", "topic": "products.raw", "key": "p003", "partition": 1, "offset": 0}
+{"event": "delivered", "topic": "products.raw", "key": "p004", "partition": 0, "offset": 0}
+{"event": "delivered", "topic": "products.raw", "key": "p005", "partition": 0, "offset": 1}
+{"event": "delivered", "topic": "products.raw", "key": "p006", "partition": 1, "offset": 1}
+ Container marketplace-client-run-f9faeb776e86 Creating 
+ Container marketplace-client-run-f9faeb776e86 Created 
+{"request_id": "bfbc1f8a-f072-4c16-9484-8ebe9aba3b35", "user_id": "alice", "event_type": "view", "timestamp": "2026-12-26T08:25:24.186400+00:00", "product_id": "p001"}
+ Container marketplace-client-run-7e7f06692b01 Creating 
+ Container marketplace-client-run-7e7f06692b01 Created 
+{"request_id": "646e9519-7a29-4afb-9933-87fff54923ba", "user_id": "alice", "event_type": "cart", "timestamp": "2026-12-26T08:25:27.391265+00:00", "product_id": "p001"}
+ Container marketplace-client-run-a313a65173b6 Creating 
+ Container marketplace-client-run-a313a65173b6 Created 
+{"request_id": "e8719749-9139-4fa3-8a39-d2401ca82253", "user_id": "alice", "event_type": "purchase", "timestamp": "2026-12-26T08:25:31.246478+00:00", "product_id": "p002"}
+ Container marketplace-client-run-a45ff93ad9c0 Creating 
+ Container marketplace-client-run-a45ff93ad9c0 Created 
+{"request_id": "9bc93f08-e66a-4c34-b4fa-ef03c0818a2c", "user_id": "bob", "event_type": "view", "timestamp": "2026-12-26T08:25:35.505792+00:00", "product_id": "p003"}
+ Container marketplace-client-run-f6318c013d32 Creating 
+ Container marketplace-client-run-f6318c013d32 Created 
+{"request_id": "4146cb1a-8283-4339-a5a6-dc41b991d221", "user_id": "bob", "event_type": "cart", "timestamp": "2026-12-26T08:25:38.802620+00:00", "product_id": "p003"}
+ Container marketplace-client-run-a7a234886fa3 Creating 
+ Container marketplace-client-run-a7a234886fa3 Created 
+{"request_id": "ca1e3676-38e2-4f0e-b966-d79a5f3077e2", "user_id": "bob", "event_type": "purchase", "timestamp": "2026-12-26T08:25:40.975688+00:00", "product_id": "p004"}
+ Container marketplace-client-run-81471a41374d Creating 
+ Container marketplace-client-run-81471a41374d Created 
+{"request_id": "0f04146d-47be-4337-863d-4591be50f6a5", "products": [{"sku": "DEMO-p001", "name": "Умные часы XYZ", "tags": ["Электроника"], "brand": "Demo", "index": "products", "price": {"amount": 4999.99, "currency": "RUB"}, "stock": {"reserved": 0, "available": 100}, "images": [{"alt": "Умные часы XYZ", "url": "https://example.com/p001.jpg"}], "category": "Электроника", "store_id": "store_001", "created_at": "2026-11-01T12:00:00Z", "product_id": "p001", "updated_at": "2026-11-01T12:00:00Z", "description": "Тестовый товар маркетплейса", "specifications": {"weight": "100g"}}]}
+ Container marketplace-verify-run-8e23fed5b6e0 Creating 
+ Container marketplace-verify-run-8e23fed5b6e0 Created 
+PASS Five approved products in PostgreSQL
+PASS Client outbox drained
+PASS MirrorMaker2 copied approved catalog
+PASS HDFS products and client events
+PASS Kafka Connect wrote product event log
+ Container marketplace-analytics-run-13e200111995 Creating 
+ Container marketplace-analytics-run-13e200111995 Created 
+/usr/local/lib/python3.11/site-packages/pyspark/bin/load-spark-env.sh: line 68: ps: command not found
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/26 08:25:53 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[Stage 0:>                                                          (0 + 2) / 2]                                                                                [Stage 2:>                                                          (0 + 0) / 2][Stage 2:>                                                          (0 + 2) / 2][Stage 2:>                  (0 + 2) / 2][Stage 3:>                  (0 + 0) / 2][Stage 2:>    (0 + 2) / 2][Stage 3:>    (0 + 0) / 2][Stage 4:>    (0 + 0) / 2][Stage 3:>    (0 + 2) / 2][Stage 4:>    (0 + 0) / 2][Stage 5:>    (0 + 0) / 2][Stage 4:>                  (0 + 2) / 2][Stage 5:>                  (0 + 0) / 2][Stage 5:>                                                          (0 + 2) / 2][Stage 7:>                                                          (0 + 1) / 1]                                                                                [Stage 14:>                                                         (0 + 1) / 1]                                                                                [Stage 30:>                                                         (0 + 2) / 2]                                                                                %4|1798273603.536|GETPID|rdkafka#producer-1| [thrd:main]: Failed to acquire idempotence PID from broker ssl://secondary-2:9092/2: Broker: Coordinator load in progress: retrying
+{"event": "delivered", "topic": "recommendations", "key": "alice", "partition": 0, "offset": 0}
+{"event": "delivered", "topic": "recommendations", "key": "bob", "partition": 0, "offset": 1}
+{"users": 2, "recommendations": [{"user_id": "alice", "product_ids": ["p001", "p002", "p003"], "generated_at": "2026-12-26T08:26:39.692117+00:00", "algorithm": "category-interest-v1"}, {"user_id": "bob", "product_ids": ["p003", "p004", "p001"], "generated_at": "2026-12-26T08:26:39.692117+00:00", "algorithm": "category-interest-v1"}]}
+ Container marketplace-verify-run-809d23cc919a Creating 
+ Container marketplace-verify-run-809d23cc919a Created 
+PASS Personalized recommendations for Alice and Bob
+PASS Recommendations in secondary Kafka
+ Container marketplace-client-run-7722140b4184 Creating 
+ Container marketplace-client-run-7722140b4184 Created 
+{"request_id": "2c5132ef-b7c9-4111-9a5e-f3008432c983", "user_id": "alice", "products": [{"sku": "DEMO-p001", "name": "Умные часы XYZ", "tags": ["Электроника"], "brand": "Demo", "index": "products", "price": {"amount": 4999.99, "currency": "RUB"}, "stock": {"reserved": 0, "available": 100}, "images": [{"alt": "Умные часы XYZ", "url": "https://example.com/p001.jpg"}], "category": "Электроника", "store_id": "store_001", "created_at": "2026-11-01T12:00:00Z", "product_id": "p001", "updated_at": "2026-11-01T12:00:00Z", "description": "Тестовый товар маркетплейса", "specifications": {"weight": "100g"}}, {"sku": "DEMO-p002", "name": "Беспроводные наушники", "tags": ["Электроника"], "brand": "Demo", "index": "products", "price": {"amount": 2999, "currency": "RUB"}, "stock": {"reserved": 0, "available": 100}, "images": [{"alt": "Беспроводные наушники", "url": "https://example.com/p002.jpg"}], "category": "Электроника", "store_id": "store_001", "created_at": "2026-11-01T12:00:00Z", "product_id": "p002", "updated_at": "2026-11-01T12:00:00Z", "description": "Тестовый товар маркетплейса", "specifications": {"weight": "100g"}}, {"sku": "DEMO-p003", "name": "Кофемолка", "tags": ["Кухня"], "brand": "Demo", "index": "products", "price": {"amount": 3500, "currency": "RUB"}, "stock": {"reserved": 0, "available": 100}, "images": [{"alt": "Кофемолка", "url": "https://example.com/p003.jpg"}], "category": "Кухня", "store_id": "store_001", "created_at": "2026-11-01T12:00:00Z", "product_id": "p003", "updated_at": "2026-11-01T12:00:00Z", "description": "Тестовый товар маркетплейса", "specifications": {"weight": "100g"}}]}
+ Container marketplace-client-run-2c058ab0fb53 Creating 
+ Container marketplace-client-run-2c058ab0fb53 Created 
+{"request_id": "e3e47bb6-cc01-4c23-9a30-97512e722da8", "user_id": "bob", "products": [{"sku": "DEMO-p003", "name": "Кофемолка", "tags": ["Кухня"], "brand": "Demo", "index": "products", "price": {"amount": 3500, "currency": "RUB"}, "stock": {"reserved": 0, "available": 100}, "images": [{"alt": "Кофемолка", "url": "https://example.com/p003.jpg"}], "category": "Кухня", "store_id": "store_001", "created_at": "2026-11-01T12:00:00Z", "product_id": "p003", "updated_at": "2026-11-01T12:00:00Z", "description": "Тестовый товар маркетплейса", "specifications": {"weight": "100g"}}, {"sku": "DEMO-p004", "name": "Чайник", "tags": ["Кухня"], "brand": "Demo", "index": "products", "price": {"amount": 2200, "currency": "RUB"}, "stock": {"reserved": 0, "available": 100}, "images": [{"alt": "Чайник", "url": "https://example.com/p004.jpg"}], "category": "Кухня", "store_id": "store_001", "created_at": "2026-11-01T12:00:00Z", "product_id": "p004", "updated_at": "2026-11-01T12:00:00Z", "description": "Тестовый товар маркетплейса", "specifications": {"weight": "100g"}}, {"sku": "DEMO-p001", "name": "Умные часы XYZ", "tags": ["Электроника"], "brand": "Demo", "index": "products", "price": {"amount": 4999.99, "currency": "RUB"}, "stock": {"reserved": 0, "available": 100}, "images": [{"alt": "Умные часы XYZ", "url": "https://example.com/p001.jpg"}], "category": "Электроника", "store_id": "store_001", "created_at": "2026-11-01T12:00:00Z", "product_id": "p001", "updated_at": "2026-11-01T12:00:00Z", "description": "Тестовый товар маркетплейса", "specifications": {"weight": "100g"}}]}

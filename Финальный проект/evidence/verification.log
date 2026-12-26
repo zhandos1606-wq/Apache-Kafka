@@ -1,0 +1,61 @@
+ Container marketplace-verify-run-c90e2ec21ab9 Creating 
+ Container marketplace-verify-run-c90e2ec21ab9 Created 
+PASS RF=3, partitions=3, min ISR=2 on both clusters
+ Container marketplace-shop-run-6aafa5eb55d0 Creating 
+ Container marketplace-shop-run-6aafa5eb55d0 Created 
+{"event": "delivered", "topic": "products.raw", "key": "p001", "partition": 2, "offset": 2}
+PASS shop allowed: products.raw
+PASS shop denied: products.filtered
+PASS shop denied: client.events
+PASS shop denied: products.banned
+PASS client certificate required: primary-1
+PASS client certificate required: primary-2
+PASS client certificate required: primary-3
+PASS client certificate required: secondary-1
+PASS client certificate required: secondary-2
+PASS client certificate required: secondary-3
+ Container marketplace-verify-run-bc9c7e376634 Creating 
+ Container marketplace-verify-run-bc9c7e376634 Created 
+PASS All six JMX targets up
+PASS JMX Kafka metrics present
+PASS Grafana dashboard provisioned
+ Container marketplace-moderator-run-6af0aca7ffc9 Creating 
+ Container marketplace-moderator-run-6af0aca7ffc9 Created 
+{"event": "delivered", "topic": "products.banned", "key": "p001", "partition": 2, "offset": 0}
+ Container marketplace-verify-run-a4b7f33e0025 Creating 
+ Container marketplace-verify-run-a4b7f33e0025 Created 
+PASS p001 absent in catalog
+ Container marketplace-client-run-e89e844201f1 Creating 
+ Container marketplace-client-run-e89e844201f1 Created 
+{"request_id": "7fdb7a52-42be-44be-b4c9-32fc441ab4ba", "user_id": "alice", "products": [{"sku": "DEMO-p002", "name": "Беспроводные наушники", "tags": ["Электроника"], "brand": "Demo", "index": "products", "price": {"amount": 2999, "currency": "RUB"}, "stock": {"reserved": 0, "available": 100}, "images": [{"alt": "Беспроводные наушники", "url": "https://example.com/p002.jpg"}], "category": "Электроника", "store_id": "store_001", "created_at": "2026-11-01T12:00:00Z", "product_id": "p002", "updated_at": "2026-11-01T12:00:00Z", "description": "Тестовый товар маркетплейса", "specifications": {"weight": "100g"}}, {"sku": "DEMO-p003", "name": "Кофемолка", "tags": ["Кухня"], "brand": "Demo", "index": "products", "price": {"amount": 3500, "currency": "RUB"}, "stock": {"reserved": 0, "available": 100}, "images": [{"alt": "Кофемолка", "url": "https://example.com/p003.jpg"}], "category": "Кухня", "store_id": "store_001", "created_at": "2026-11-01T12:00:00Z", "product_id": "p003", "updated_at": "2026-11-01T12:00:00Z", "description": "Тестовый товар маркетплейса", "specifications": {"weight": "100g"}}]}
+ Container marketplace-moderator-run-ed577ccc2b97 Creating 
+ Container marketplace-moderator-run-ed577ccc2b97 Created 
+{"event": "delivered", "topic": "products.banned", "key": "p001", "partition": 2, "offset": 1}
+ Container marketplace-verify-run-f98d5dec7c97 Creating 
+ Container marketplace-verify-run-f98d5dec7c97 Created 
+PASS p001 present in catalog
+ Container marketplace-primary-3-1 Stopping 
+ Container marketplace-primary-3-1 Stopped 
+ Container marketplace-verify-run-b8bfe423be9f Creating 
+ Container marketplace-verify-run-b8bfe423be9f Created 
+PASS Alertmanager delivered firing
+ Container marketplace-shop-run-ccab583ac545 Creating 
+ Container marketplace-shop-run-ccab583ac545 Created 
+{"event": "delivered", "topic": "products.raw", "key": "p001", "partition": 2, "offset": 3}
+{"event": "delivered", "topic": "products.raw", "key": "p002", "partition": 2, "offset": 4}
+{"event": "delivered", "topic": "products.raw", "key": "p003", "partition": 1, "offset": 2}
+{"event": "delivered", "topic": "products.raw", "key": "p004", "partition": 0, "offset": 2}
+{"event": "delivered", "topic": "products.raw", "key": "p005", "partition": 0, "offset": 3}
+{"event": "delivered", "topic": "products.raw", "key": "p006", "partition": 1, "offset": 3}
+ Container marketplace-primary-3-1 Starting 
+ Container marketplace-primary-3-1 Started 
+ Container marketplace-verify-run-d099fcb3a34f Creating 
+ Container marketplace-verify-run-d099fcb3a34f Created 
+PASS All six JMX targets up
+PASS JMX Kafka metrics present
+PASS Grafana dashboard provisioned
+ Container marketplace-verify-run-ef00b169af05 Creating 
+ Container marketplace-verify-run-ef00b169af05 Created 
+PASS Alertmanager delivered resolved
+
+ALL INTEGRATION CHECKS PASSED

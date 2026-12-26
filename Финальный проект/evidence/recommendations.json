@@ -1,0 +1,22 @@
+{
+  "alice": {
+    "user_id": "alice",
+    "algorithm": "category-interest-v1",
+    "product_ids": [
+      "p001",
+      "p002",
+      "p003"
+    ],
+    "generated_at": "2026-12-26T08:26:39.692117+00:00"
+  },
+  "bob": {
+    "user_id": "bob",
+    "algorithm": "category-interest-v1",
+    "product_ids": [
+      "p003",
+      "p004",
+      "p001"
+    ],
+    "generated_at": "2026-12-26T08:26:39.692117+00:00"
+  }
+}

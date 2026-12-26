@@ -1,0 +1,98 @@
+{
+  "primary": {
+    "topic": "products.raw",
+    "min.insync.replicas": 2,
+    "partitions": [
+      {
+        "id": 0,
+        "replicas": [
+          1,
+          2,
+          3
+        ],
+        "isr": [
+          1,
+          2,
+          3
+        ],
+        "leader": 1
+      },
+      {
+        "id": 1,
+        "replicas": [
+          2,
+          3,
+          1
+        ],
+        "isr": [
+          2,
+          3,
+          1
+        ],
+        "leader": 2
+      },
+      {
+        "id": 2,
+        "replicas": [
+          3,
+          1,
+          2
+        ],
+        "isr": [
+          3,
+          1,
+          2
+        ],
+        "leader": 3
+      }
+    ]
+  },
+  "secondary": {
+    "topic": "primary.products.filtered",
+    "min.insync.replicas": 2,
+    "partitions": [
+      {
+        "id": 0,
+        "replicas": [
+          2,
+          3,
+          1
+        ],
+        "isr": [
+          2,
+          3,
+          1
+        ],
+        "leader": 2
+      },
+      {
+        "id": 1,
+        "replicas": [
+          3,
+          1,
+          2
+        ],
+        "isr": [
+          3,
+          1,
+          2
+        ],
+        "leader": 3
+      },
+      {
+        "id": 2,
+        "replicas": [
+          1,
+          2,
+          3
+        ],
+        "isr": [
+          1,
+          2,
+          3
+        ],
+        "leader": 1
+      }
+    ]
+  }
+}
