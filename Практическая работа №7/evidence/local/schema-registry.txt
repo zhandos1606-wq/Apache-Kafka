@@ -1,0 +1,5 @@
+=== REGISTERED SUBJECTS ===
+["orders-value"]
+
+=== SCHEMA VERSIONS ===
+[1]
